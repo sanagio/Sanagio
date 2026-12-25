@@ -1,8 +1,36 @@
-# Sanagio
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/mark-light-green.svg">
+    <img src=".github/assets/mark-green.svg" width="44" height="44" align="absmiddle" alt="">
+  </picture>
+  Sanagio
+</h1>
+
+<p align="center">
+  <strong>A food and symptom diary.</strong><br>
+  Log what you eat. See what it does.
+</p>
+
+<p align="center">
+  <a href="https://sanagio.com">Website</a> ·
+  <a href="https://sanagio.com/site/features">Features</a> ·
+  <a href="https://sanagio.com/site/security">Security</a> ·
+  <a href="https://github.com/sanagio/sanagio/issues">Issues</a> ·
+  <a href="https://github.com/sanagio/sanagio/discussions">Discussions</a>
+</p>
+
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/sanagio/sanagio/vault"><img src="https://pkg.go.dev/badge/github.com/sanagio/sanagio/vault.svg" alt="Go reference"></a>
+  <a href="https://github.com/sanagio/sanagio/tags"><img src="https://img.shields.io/github/v/tag/sanagio/sanagio?label=vault&color=2f6f4e" alt="Latest version of the vault package"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-2f6f4e" alt="Licence: Apache 2.0"></a>
+</p>
 
 Sanagio is a food and symptom diary: what you eat and drink, how you feel,
-how you slept, and what the two have to do with each other. It runs as a
-hosted service, with an Android app and a web app for everything else.
+how you slept, and what the two have to do with each other. You write a
+meal down, photograph it or say it; the diary keeps the days and shows
+which foods tend to come before which complaints. It runs as a hosted
+service at [sanagio.com](https://sanagio.com), with an Android app and a
+web app for everything else.
 
 This repository is the public side of it. It holds two things:
 
@@ -13,6 +41,15 @@ This repository is the public side of it. It holds two things:
   anyone can read how an encrypted diary is sealed, and check it.
 
 The diary's own code is not in this repository and is not open source.
+
+| You want to | Go to |
+|---|---|
+| See what the diary does | [sanagio.com](https://sanagio.com), [its features](https://sanagio.com/site/features) |
+| Know how your data is kept | [Security](https://sanagio.com/site/security), [privacy policy](https://sanagio.com/site/privacy) |
+| Report a bug | [Issues](../../issues/new/choose) |
+| Ask a question or talk an idea through | [Discussions](../../discussions) |
+| Report a security problem | [SECURITY.md](SECURITY.md), not a public issue |
+| Read how a diary is encrypted | [vault/README.md](vault/README.md) |
 
 ## Reporting a bug
 
@@ -39,9 +76,38 @@ passphrase and the recovery key are lost.
 [vault/README.md](vault/README.md) says how that works and what it does
 not protect against; [vault/vault.go](vault/vault.go) is the code, about
 four hundred lines on Go's standard library and `golang.org/x/crypto`.
-As a Go package it is `github.com/sanagio/sanagio/vault`.
+
+As a Go package it is `github.com/sanagio/sanagio/vault`
+([reference](https://pkg.go.dev/github.com/sanagio/sanagio/vault)):
+
+```go
+key, err := vault.NewKey() // the data key of one member
+if err != nil {
+	return err
+}
+
+// What is stored of the key: wrapped under the member's passphrase.
+wrapped, err := vault.WrapPassphrase(key, "a passphrase of the member's")
+if err != nil {
+	return err
+}
+
+// One sealed value, bound to the member it belongs to.
+sealed := vault.Seal(key, []byte("oat porridge with pear"), vault.AAD(42))
+
+// Later, with the passphrase again.
+key, err = vault.UnwrapPassphrase(wrapped, "a passphrase of the member's")
+if err != nil {
+	return err // a wrong passphrase ends here
+}
+plain, err := vault.Open(key, sealed, vault.AAD(42))
+```
 
 ## Licence
 
-What is in this repository is under the Apache License 2.0
-([LICENSE](LICENSE)).
+The code and the texts in this repository are under the Apache License
+2.0 ([LICENSE](LICENSE)).
+
+The name Sanagio and its mark (the pictures under
+[.github/assets](.github/assets)) are not part of that: they are ours and
+stand here only to show whose repository this is.
