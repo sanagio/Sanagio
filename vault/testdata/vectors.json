@@ -1,0 +1,22 @@
+{
+  "aad_user": "42",
+  "check": "cbf4a6488d0b4d5dd9eb7beed95e2b494fc9acd6f72b89a30f3ad2ec7148aac44e87f43b6c",
+  "dek": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "kek": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f",
+  "message": "what arrived while the diary was locked",
+  "message_label": "notice",
+  "passphrase": "correct horse battery staple",
+  "plaintext": "{\"description\":\"Tomato soup\",\"note\":\"with bread\"}",
+  "private": "db15b0e1a97cc39cff5283f011000f68e55139b59747bc660178d3c74b7bce2a",
+  "public": "948b06aac527ab7d29c2858461adc31fd7a06cd91007bbabc0bf6dfc88b71078",
+  "recovery": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "sealed": "389197faa344ae36c31861400e125371504d582dc5807a8b072d238006d8ab8885e43376061a875b7cd21ce76c3a2cb4104ce4fe75cbc7bc6034e497481f105d39736f431b435914d357b2613f",
+  "sealed_private": "fc58585af8a6916fa2e4dd49c2d1a31d57bbd84760b72305a25f2d325eaffa286977319cdc6fea186a672a95ebe676980465cd4baa464756662f0c96",
+  "sealed_to_public": "a0fec3653e04443635f12de3a81ee3641bdd507d51ed003a6ec146928d77553ddae6779c7220772fd0b11b54470b3ae93cc701dbf2d2abd52d950e37e1c08cded2e4848ed402cdaf7c4ce31fce6179a390b5ce4bfe72e8cf852bf1e9e7b7c5b1d08526",
+  "token": "s3cr3t-share-token-of-32-chars-xx",
+  "token_hash": "1dd63099b648a20bf46195b0942b3e91683024a7c2a82fa80bf513b61fa4f02a",
+  "token_key": "f8ea19ab45c6e98349108cb1ca0012d672d0428f511a3c2d9e49426fa75e7e17",
+  "wrapped_key": "658df8e9e721d0511436fa219aedb514d18b93272b546846c6dc548caec0d45167ca86b0cbef5187f2fdbd673a1bdad58d9c6e1ea98ce227ac75629a",
+  "wrapped_passphrase": "v1$t=3,m=65536,p=2$7eHxZV_KGSFqMpJ1_1_mNA$aS1H6p_qsGQA-u-vajWqudkrh-2tdaWoTuzpkU5IBrzaDA0BVZKDBKJM9Q0tztm8rsrU9u0OGioAmWrY",
+  "wrapped_to_public": "dea9d1a95679c92ae657b41f4b741ed47d8fd367deec2f3da9fb979d7697844e5b9bee980f6c8503df7ecbf6a30e23ed94f3523cbc8e19aefef07aca2e069e29b8d5e29cf2453eb46a164911bb859c6675b8512b13bd431ae9d841de"
+}
