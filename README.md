@@ -29,8 +29,9 @@ Sanagio is a food and symptom diary: what you eat and drink, how you feel,
 how you slept, and what the two have to do with each other. You write a
 meal down, photograph it or say it; the diary keeps the days and shows
 which foods tend to come before which complaints. It runs as a hosted
-service at [sanagio.com](https://sanagio.com), with an Android app and a
-web app for everything else.
+service at [sanagio.com](https://sanagio.com), with an
+[Android app](https://github.com/sanagio/sanagio-android) and a web app
+for everything else.
 
 This repository is the public side of it. It holds two things:
 
@@ -41,15 +42,19 @@ This repository is the public side of it. It holds two things:
   anyone can read how an encrypted diary is sealed, and check it.
 
 The diary's own code is not in this repository and is not open source.
+The Android app's code is public as well, in
+[sanagio/sanagio-android](https://github.com/sanagio/sanagio-android).
 
 | You want to | Go to |
 |---|---|
 | See what the diary does | [sanagio.com](https://sanagio.com), [its features](https://sanagio.com/site/features) |
 | Know how your data is kept | [Security](https://sanagio.com/site/security), [privacy policy](https://sanagio.com/site/privacy) |
+| Get the Android app | [Install](https://sanagio.com/site/install), or the [releases](https://github.com/sanagio/sanagio-android/releases/latest) of its repository |
 | Report a bug | [Issues](../../issues/new/choose) |
 | Ask a question or talk an idea through | [Discussions](../../discussions) |
 | Report a security problem | [SECURITY.md](SECURITY.md), not a public issue |
 | Read how a diary is encrypted | [vault/README.md](vault/README.md) |
+| Read the Android app's code | [sanagio/sanagio-android](https://github.com/sanagio/sanagio-android) |
 
 ## Reporting a bug
 
